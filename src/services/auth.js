@@ -37,3 +37,9 @@ export const setSessionCookies = (res, session) => {
 };
 
 export const sessionCookieOptions = cookieOptions;
+
+export const clearSessionCookies = (res) => {
+  res.clearCookie('sessionId', sessionCookieOptions);
+  res.clearCookie('accessToken', sessionCookieOptions);
+  res.clearCookie('refreshToken', sessionCookieOptions);
+};

@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import createHttpError from 'http-errors';
 import { User } from '../models/user.js';
 import { Session } from '../models/session.js';
-import { createSession, setSessionCookies, sessionCookieOptions } from '../services/auth.js';
+import { clearSessionCookies, createSession, setSessionCookies } from '../services/auth.js';
 
 export const registerUser = async (req, res) => {
   const { email, password } = req.body;
@@ -44,6 +44,8 @@ export const refreshUserSession = async (req, res) => {
   }
 
   if (session.refreshTokenValidUntil <= new Date()) {
+    await Session.deleteOne({ _id: session._id });
+    clearSessionCookies(res);
     throw createHttpError(401, 'Session token expired');
   }
 
@@ -61,8 +63,6 @@ export const logoutUser = async (req, res) => {
     await Session.deleteOne({ _id: sessionId });
   }
 
-  res.clearCookie('sessionId', sessionCookieOptions);
-  res.clearCookie('accessToken', sessionCookieOptions);
-  res.clearCookie('refreshToken', sessionCookieOptions);
+  clearSessionCookies(res);
   res.status(204).send();
 };
