@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import { errors } from 'celebrate';
 import express from 'express';
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -23,6 +24,7 @@ app.get('/', (req, res) => {
 
 app.use(authRouter);
 app.use(notesRouter);
+app.use(errors());
 app.use(notFoundHandler);
 app.use(errorHandler);
 
