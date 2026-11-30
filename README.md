@@ -1,6 +1,6 @@
 # Notes API
 
-Express REST API for notes using MongoDB and Mongoose. The project implements the `02-mongodb` homework requirements.
+Express REST API for private notes using MongoDB, Mongoose, sessions, cookies, and authentication. The project implements the `04-auth` homework requirements.
 
 ## Local setup
 
@@ -27,17 +27,21 @@ The server connects to MongoDB before listening for requests.
 
 ## API endpoints
 
-- `GET /notes` — return all notes
-- `GET /notes/:noteId` — return one note
-- `POST /notes` — create a note
-- `PATCH /notes/:noteId` — update a note
-- `DELETE /notes/:noteId` — delete a note
+- `POST /auth/register` — register a user
+- `POST /auth/login` — log in and create a session
+- `POST /auth/refresh` — refresh the session
+- `POST /auth/logout` — log out and clear session cookies
+- `GET /notes` — return the authenticated user's notes
+- `GET /notes/:noteId` — return one note owned by the authenticated user
+- `POST /notes` — create a note for the authenticated user
+- `PATCH /notes/:noteId` — update an owned note
+- `DELETE /notes/:noteId` — delete an owned note
 
 A missing route returns `{ "message": "Route not found" }`. A missing note returns a 404 with `{ "message": "Note not found" }`.
 
 ## Render deployment
 
-Create a Web Service on Render connected to the `02-mongodb` branch. Use:
+Create a Web Service on Render connected to the `04-auth` branch. Use:
 
 - Build command: `npm install`
 - Start command: `npm start`
