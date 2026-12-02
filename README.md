@@ -31,11 +31,16 @@ The server connects to MongoDB before listening for requests.
 - `POST /auth/login` — log in and create a session
 - `POST /auth/refresh` — refresh the session
 - `POST /auth/logout` — log out and clear session cookies
+- `POST /auth/request-reset-email` — send a password reset email
+- `POST /auth/reset-password` — set a new password using a JWT
+- `PATCH /users/me/avatar` — upload an authenticated user's avatar as `avatar`
 - `GET /notes` — return the authenticated user's notes
 - `GET /notes/:noteId` — return one note owned by the authenticated user
 - `POST /notes` — create a note for the authenticated user
 - `PATCH /notes/:noteId` — update an owned note
 - `DELETE /notes/:noteId` — delete an owned note
+
+Password reset email delivery requires the SMTP variables in `.env.example`. Avatar uploads require Cloudinary credentials from the same file.
 
 A missing route returns `{ "message": "Route not found" }`. A missing note returns a 404 with `{ "message": "Note not found" }`.
 
